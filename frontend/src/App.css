@@ -1,0 +1,301 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  font-family: "Inter", sans-serif;
+  color: #ffffff;
+}
+
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Container flexível: Muda de tamanho se a sidebar aparecer */
+.main-layout {
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  height: 90vh;
+  gap: 20px;
+  transition: max-width 0.4s ease;
+}
+
+.main-layout.logged-in-layout {
+  max-width: 1000px; /* Expande para caber a sidebar */
+}
+
+/* Esquerda: Chat */
+.chat-container {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  background-color: #121212;
+  border-radius: 16px;
+  border: 1px solid #282828;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Direita: Sidebar (Dashboard) */
+.dashboard-sidebar {
+  flex: 1;
+  background-color: #121212;
+  border-radius: 16px;
+  border: 1px solid #282828;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.5s forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.dashboard-header h2 {
+  color: #1db954;
+  margin: 0;
+  font-size: 1.3rem;
+}
+.dashboard-header p {
+  color: #b3b3b3;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.dashboard-section {
+  margin-bottom: 20px;
+}
+.dashboard-section h3 {
+  font-size: 1rem;
+  color: #fff;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #282828;
+  padding-bottom: 5px;
+}
+
+.badges-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.genre-badge {
+  background-color: #282828;
+  color: #1db954;
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.ranking-list {
+  padding-left: 20px;
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.ranking-list li {
+  margin-bottom: 5px;
+}
+
+/* Mantém os estilos do Chat iguais aos de antes */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #181818;
+  border-bottom: 1px solid #282828;
+}
+.header-titles h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #1db954;
+}
+.header-titles p {
+  margin: 2px 0 0 0;
+  font-size: 0.8rem;
+  color: #b3b3b3;
+}
+.login-btn {
+  background-color: transparent;
+  color: white;
+  border: 1px solid #b3b3b3;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.login-btn:hover {
+  border-color: #1db954;
+  color: #1db954;
+}
+.login-btn.logged {
+  border-color: #1db954;
+  color: #1db954;
+  background-color: rgba(29, 185, 84, 0.1);
+  cursor: default;
+}
+.chat-box {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.empty-state {
+  text-align: center;
+  color: #b3b3b3;
+  margin: auto;
+}
+.empty-state h2 {
+  color: #ffffff;
+}
+.message-row {
+  display: flex;
+  width: 100%;
+}
+.message-row.user {
+  justify-content: flex-end;
+}
+.message-bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.message-bubble.user {
+  background-color: #1db954;
+  color: black;
+  border-bottom-right-radius: 4px;
+}
+.message-bubble.ai {
+  background-color: #282828;
+  color: white;
+  border-bottom-left-radius: 4px;
+}
+.ai-intro {
+  margin: 0 0 10px 0;
+  font-weight: bold;
+  color: #1db954;
+}
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.track-card {
+  background-color: #181818;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.track-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.track-info strong {
+  font-size: 1rem;
+}
+.track-info span {
+  font-size: 0.85rem;
+  color: #b3b3b3;
+}
+.track-info p {
+  margin: 6px 0 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #888;
+}
+.play-btn {
+  background-color: #1db954;
+  color: black;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+.input-area {
+  display: flex;
+  padding: 15px;
+  background-color: #181818;
+  border-top: 1px solid #282828;
+  gap: 10px;
+}
+.input-area input {
+  flex: 1;
+  background-color: #282828;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 15px;
+  color: white;
+}
+.input-area button {
+  background-color: #1db954;
+  color: black;
+  border: none;
+  border-radius: 20px;
+  padding: 0 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.input-area button:disabled {
+  background-color: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+.loading-bubble {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: 20px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #b3b3b3;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+.dot:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.dot:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.6s;
+}
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
